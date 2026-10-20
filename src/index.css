@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/host-grotesk";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   Brand: "Ember"
+   Near-black canvas, a flame gradient (orange → red) as the single accent,
+   warm cream for media backdrops. One grotesk typeface, set large and light.
+   ========================================================================== */
+
+@theme inline {
+    --font-sans: 'Host Grotesk Variable', 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-sans);
+
+    /* Brand colors */
+    --color-ink: var(--ink);
+    --color-coal: var(--coal);
+    --color-flame: var(--flame);
+    --color-ember: var(--ember);
+    --color-blaze: var(--blaze);
+    --color-cream: var(--cream);
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+/* The portfolio is dark-only; both modes resolve to the same palette. */
+:root,
+.dark {
+    --ink: #070707;
+    --coal: #161616;
+    --flame: #f16b0d;
+    --ember: #e61416;
+    --blaze: #ff6b00;
+    --cream: #f4efe9;
+
+    --background: var(--ink);
+    --foreground: #ffffff;
+    --card: var(--coal);
+    --card-foreground: #ffffff;
+    --popover: var(--coal);
+    --popover-foreground: #ffffff;
+    --primary: #ffffff;
+    --primary-foreground: var(--ink);
+    --secondary: rgb(255 255 255 / 0.05);
+    --secondary-foreground: #ffffff;
+    --muted: rgb(255 255 255 / 0.05);
+    --muted-foreground: rgb(255 255 255 / 0.7);
+    --accent: var(--flame);
+    --accent-foreground: var(--ink);
+    --destructive: #ff5a4f;
+    --border: rgb(255 255 255 / 0.2);
+    --input: rgb(255 255 255 / 0.2);
+    --ring: var(--flame);
+
+    --chart-1: var(--flame);
+    --chart-2: var(--ember);
+    --chart-3: var(--cream);
+    --chart-4: #8a8a8a;
+    --chart-5: #3a3a3a;
+
+    --radius: 0.5rem;
+
+    --sidebar: var(--coal);
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: var(--flame);
+    --sidebar-primary-foreground: var(--ink);
+    --sidebar-accent: rgb(255 255 255 / 0.05);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 0.1);
+    --sidebar-ring: var(--flame);
+
+    color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    }
+  body {
+    @apply bg-background text-foreground overflow-x-hidden font-normal;
+    }
+  h1, h2, h3, h4 {
+    @apply font-normal;
+    letter-spacing: -0.02em;
+    }
+  ::selection {
+    color: var(--ink);
+    background-color: var(--flame);
+    }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-flame;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   Brand utilities
+   ========================================================================== */
+
+/* The signature flame gradient */
+@utility bg-flame {
+  background-image: linear-gradient(to right, var(--flame), var(--ember));
+}
+
+@utility text-flame {
+  background-image: linear-gradient(to right, var(--flame), var(--ember));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero backdrop: molten radial glows falling into black */
+@utility bg-molten {
+  background-color: #180d08;
+  background-image:
+    radial-gradient(65% 55% at 92% 6%, #f0640d 0%, rgb(240 100 13 / 0) 65%),
+    radial-gradient(60% 55% at 4% 82%, #ec690f 0%, rgb(236 105 15 / 0) 65%),
+    radial-gradient(75% 80% at 48% 42%, #b01205 0%, rgb(176 18 5 / 0) 70%),
+    linear-gradient(180deg, #d8470a 0%, #c0300a 28%, #b01205 46%, #7a1c08 68%, #2a1108 88%, #180d08 100%);
+}
+
+/* Diagonal wipe driven by --reveal (0% → 125%) */
+@utility mask-reveal-diagonal {
+  -webkit-mask-image: linear-gradient(to top left, black var(--reveal, 0%), transparent calc(var(--reveal, 0%) + 25%));
+  mask-image: linear-gradient(to top left, black var(--reveal, 0%), transparent calc(var(--reveal, 0%) + 25%));
+}
+
+/* Radial fill driven by --fill (-18% hidden → 100% full), animatable via @property */
+@property --fill {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -18%;
+}
+@utility mask-radial-fill {
+  -webkit-mask-image: radial-gradient(circle at center, black var(--fill), transparent min(calc(var(--fill) + 18%), 100%));
+  mask-image: radial-gradient(circle at center, black var(--fill), transparent min(calc(var(--fill) + 18%), 100%));
+  transition: --fill 700ms var(--ease-out-expo);
+}
+
+/* Underline that wipes in from the left on parent hover */
+@utility link-wipe {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 1s var(--ease-out-expo);
+  .group:hover &,
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Vertical marquee columns behind the hero */
+@utility marquee-up {
+  will-change: transform;
+  animation: marquee-up var(--marquee-duration, 10s) linear infinite;
+}
+
+@keyframes marquee-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-up {
+    animation: none;
+  }
+}

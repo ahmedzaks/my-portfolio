@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ahmed Abdirizak Yussuf — CV</title>
+<style>
+  @font-face {
+    font-family: "Host Grotesk";
+    src: url("../node_modules/@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 800;
+  }
+  :root {
+    --ink: #070707;
+    --coal: #141414;
+    --flame: #f16b0d;
+    --ember: #e61416;
+    --blaze: #ff6b00;
+    --cream: #f4efe9;
+    --text: #1a1513;
+    --muted: #6b625d;
+    --rule: #e9e1da;
+    --side: 70mm;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #2a2a2a; }
+  body {
+    font-family: "Host Grotesk", system-ui, sans-serif;
+    color: var(--text);
+    font-size: 9.2pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto 10mm;
+    display: grid;
+    grid-template-columns: var(--side) 1fr;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { html, body { background: none; } .page { margin: 0; } }
+
+  /* ---------- Sidebar ---------- */
+  .side {
+    background:
+      radial-gradient(90% 40% at 100% 0%, rgba(241,107,13,.28), transparent 70%),
+      radial-gradient(80% 30% at 0% 100%, rgba(230,20,22,.22), transparent 70%),
+      var(--ink);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .photo {
+    height: 84mm;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(65% 55% at 92% 6%, #f0640d 0%, rgba(240,100,13,0) 65%),
+      radial-gradient(60% 55% at 4% 82%, #ec690f 0%, rgba(236,105,15,0) 65%),
+      radial-gradient(75% 80% at 48% 42%, #b01205 0%, rgba(176,18,5,0) 70%),
+      linear-gradient(180deg, #d8470a 0%, #c0300a 28%, #b01205 46%, #7a1c08 68%, #2a1108 88%, #180d08 100%);
+  }
+  .photo img {
+    position: absolute;
+    left: 50%;
+    bottom: -14mm;
+    width: 62mm;
+    transform: translateX(-50%);
+  }
+  .photo::after {
+    content: "";
+    position: absolute; inset: auto 0 0 0; height: 18mm;
+    background: linear-gradient(to bottom, transparent, var(--ink));
+  }
+  .side-body { padding: 7mm 7mm 8mm; display: flex; flex-direction: column; gap: 6.5mm; flex: 1; }
+  .side h3 {
+    font-size: 7pt; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--blaze); margin-bottom: 2.6mm;
+    display: flex; align-items: center; gap: 2mm;
+  }
+  .side h3::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.14); }
+  .contact { list-style: none; display: grid; gap: 2.2mm; }
+  .contact li { display: grid; grid-template-columns: 5.2mm 1fr; align-items: center; gap: 2mm; font-size: 8pt; color: rgba(255,255,255,.88); word-break: break-word; }
+  .contact .ic {
+    width: 5.2mm; height: 5.2mm; border-radius: 50%;
+    background: linear-gradient(90deg, var(--flame), var(--ember));
+    display: grid; place-items: center;
+  }
+  .contact .ic svg { width: 2.8mm; height: 2.8mm; fill: #fff; }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact .small { font-size: 7.1pt; letter-spacing: -.01em; }
+  .pills { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .pill {
+    font-size: 7.4pt; padding: .9mm 2.4mm; border-radius: 99px;
+    border: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.9);
+  }
+  .pill.hot { border: 0; background: linear-gradient(90deg, var(--flame), var(--ember)); color: #fff; }
+  .side-list { list-style: none; display: grid; gap: 2.6mm; }
+  .side-list li b { display: block; font-weight: 500; font-size: 8.4pt; color: #fff; }
+  .side-list li span { font-size: 7.4pt; color: rgba(255,255,255,.6); }
+  .side-list li a { color: var(--blaze); text-decoration: none; font-size: 7.2pt; }
+  .side-foot { margin-top: auto; font-size: 7pt; color: rgba(255,255,255,.45); letter-spacing: .04em; }
+  .quote { font-size: 13pt; line-height: 1.25; font-weight: 400; letter-spacing: -.01em; }
+  .quote em { font-style: normal; background: linear-gradient(90deg, var(--flame), var(--ember)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .progress { height: 1.4mm; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 1.6mm; }
+  .progress i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--flame), var(--ember)); }
+
+  /* ---------- Main ---------- */
+  .main { padding: 13mm 13mm 10mm 12mm; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 7.6pt; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--flame); }
+  .name { font-size: 30pt; line-height: 1; font-weight: 500; letter-spacing: -.035em; margin-top: 2.5mm; color: var(--ink); }
+  .name .dot { color: var(--flame); }
+  .headline { font-size: 10.5pt; color: var(--muted); margin-top: 2.5mm; }
+  .flame-rule { height: 1.1mm; width: 26mm; border-radius: 99px; background: linear-gradient(90deg, var(--flame), var(--ember)); margin: 5mm 0 0; }
+  section { margin-top: 7mm; }
+  .sec-title {
+    display: flex; align-items: baseline; gap: 3mm; margin-bottom: 3.6mm;
+    font-size: 12.5pt; font-weight: 500; letter-spacing: -.01em; color: var(--ink);
+  }
+  .sec-title small { font-size: 7pt; font-weight: 600; letter-spacing: .22em; color: var(--flame); }
+  .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); transform: translateY(-1mm); }
+  .profile { font-size: 9.6pt; line-height: 1.6; color: #2e2724; }
+
+  .timeline { position: relative; padding-left: 6mm; display: grid; gap: 5mm; }
+  .timeline::before { content: ""; position: absolute; left: 1.15mm; top: 1.5mm; bottom: 1mm; width: 1px; background: var(--rule); }
+  .job { position: relative; }
+  .job::before {
+    content: ""; position: absolute; left: -6mm; top: 1.1mm; width: 2.4mm; height: 2.4mm; border-radius: 50%;
+    background: linear-gradient(90deg, var(--flame), var(--ember)); box-shadow: 0 0 0 1mm #fff, 0 0 0 1.25mm #f6c8a8;
+  }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job h4 { font-size: 10.6pt; font-weight: 600; color: var(--ink); }
+  .job .when {
+    font-size: 7.2pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+    color: var(--flame); background: #fff1e7; padding: .6mm 2.2mm; border-radius: 99px;
+  }
+  .job .org { font-size: 8.6pt; color: var(--muted); margin-top: .4mm; }
+  .job ul { margin-top: 2mm; padding-left: 0; list-style: none; display: grid; gap: 1.3mm; }
+  .job li { position: relative; padding-left: 4mm; color: #2e2724; }
+  .job li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1px; background: var(--flame); }
+  .job li b { font-weight: 600; color: var(--ink); }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm; }
+  .proj {
+    border: 1px solid var(--rule); border-radius: 3mm; padding: 3.6mm 4mm 3.8mm; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #fff, #fffaf6);
+  }
+  .proj::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1mm; background: linear-gradient(180deg, var(--flame), var(--ember)); }
+  .proj h4 { font-size: 10pt; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 2mm; }
+  .proj h4 span { font-size: 6.8pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--flame); white-space: nowrap; align-self: center; }
+  .proj p { font-size: 8.2pt; color: #3a322e; margin-top: 1.4mm; line-height: 1.5; }
+  .proj a { display: inline-block; margin-top: 1.8mm; font-size: 7.6pt; color: var(--flame); text-decoration: none; font-weight: 500; }
+  .proj.wide { grid-column: span 2; }
+
+  .edu { display: grid; gap: 3.4mm; }
+  .edu-item { display: grid; grid-template-columns: 1fr auto; gap: 1mm 4mm; padding-bottom: 3.4mm; border-bottom: 1px solid var(--rule); }
+  .edu-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .edu-item h4 { font-size: 10.4pt; font-weight: 600; color: var(--ink); }
+  .edu-item .org { font-size: 8.6pt; color: var(--muted); }
+  .edu-item .when { font-size: 7.4pt; font-weight: 600; letter-spacing: .08em; color: var(--flame); text-transform: uppercase; text-align: right; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 1.4mm; margin-top: 1.6mm; font-size: 7.4pt; font-weight: 600;
+    padding: .8mm 2.6mm; border-radius: 99px; color: #fff; background: linear-gradient(90deg, var(--flame), var(--ember));
+  }
+  .verify { font-size: 7.4pt; color: var(--muted); margin-top: 1.2mm; }
+  .verify a { color: var(--flame); text-decoration: none; }
+
+  .main-foot {
+    margin-top: auto; padding-top: 4mm; display: flex; justify-content: space-between;
+    font-size: 7pt; color: #a39891; letter-spacing: .04em; border-top: 1px solid var(--rule);
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <aside class="side">
+    <div class="photo"><img src="../public/images/hero-portrait.webp" alt="Ahmed Abdirizak Yussuf" /></div>
+    <div class="side-body">
+      <div>
+        <h3>Contact</h3>
+        <ul class="contact">
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5L12 11.6 19.8 6H4.2ZM20 8.1l-8 5.7-8-5.7V18h16V8.1Z"/></svg></span><a class="small" href="mailto:ahmedzaksabdirizak4378@gmail.com">ahmedzaksabdirizak4378@gmail.com</a></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg></span><a href="tel:+25479220544">+254 79220544</a></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2 9h4v13H2V9Zm7 0h3.8v1.8h.1c.5-1 1.8-2.1 3.8-2.1 4.1 0 4.8 2.7 4.8 6.2V22h-4v-6.3c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V22H9V9Z"/></svg></span><a href="https://www.linkedin.com/in/ahmed-abdirizak-993159391">in/ahmed-abdirizak-993159391</a></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></span><a href="https://github.com/ahmedzaks">github.com/ahmedzaks</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Core Expertise</h3>
+        <div class="pills">
+          <span class="pill hot">Application Security</span>
+          <span class="pill hot">Network Security</span>
+          <span class="pill">Security Headers</span>
+          <span class="pill">Security Audits</span>
+          <span class="pill">Data Breach Protection</span>
+          <span class="pill">Compliance Alignment</span>
+          <span class="pill">Secure Deployment</span>
+          <span class="pill">DNS Management</span>
+          <span class="pill">Email Protection</span>
+          <span class="pill">Digital Forensics</span>
+        </div>
+      </div>
+
+      <div>
+        <h3>Tools &amp; Platforms</h3>
+        <div class="pills">
+          <span class="pill hot">Linux · Advanced</span>
+          <span class="pill">Cisco Packet Tracer</span>
+          <span class="pill">Autopsy</span>
+          <span class="pill">TryHackMe</span>
+        </div>
+      </div>
+
+      <div>
+        <h3>Leadership</h3>
+        <div class="pills">
+          <span class="pill">Team Management</span>
+          <span class="pill">Work Protocols</span>
+          <span class="pill">Delivery &amp; Deliverables</span>
+          <span class="pill">Work Ethics</span>
+          <span class="pill">AI for Reporting</span>
+        </div>
+      </div>
+
+      <p class="side-foot">Class of 2026 · USIU-Africa</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <p class="eyebrow">Cyber Security Specialist</p>
+    <h1 class="name">Ahmed Abdirizak<br />Yussuf<span class="dot">.</span></h1>
+    <p class="headline">Director, PropNexa Software · BSc. Applied Computer Technology, First Class Honours</p>
+    <div class="flame-rule"></div>
+
+    <section>
+      <h2 class="sec-title"><small>01</small>Profile</h2>
+      <p class="profile">
+        Cyber security specialist and technology leader who builds software that stays secure. I make sure every system my teams ship is protected
+        against data breaches, hardened with modern security controls and aligned with security compliance requirements in Kenya and beyond.
+        I've led delivery of production platforms, from a business ERP to rent-collection and property-management systems, and I'm highly
+        proficient in Linux, now going deeper into network security.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="sec-title"><small>02</small>Experience</h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="job-head"><h4>Director</h4><span class="when">May 2026 — Present</span></div>
+          <p class="org">PropNexa Software Limited</p>
+          <ul>
+            <li>Manage projects and teams while tailoring solutions for property owners across apartments, malls, office suites, land and the wider realtor market.</li>
+            <li>Driving <b>integrity in rental management</b> and <b>automation of the rent-payment process</b>.</li>
+            <li>Securing rent, deposit and goodwill-fee transactions end to end, with <b>AI-driven reporting</b>.</li>
+            <li>Platform is <b>60% complete</b> and launching at propnexa.app.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head"><h4>Project Manager</h4><span class="when">Apr 2025 — Mar 2026</span></div>
+          <p class="org">Duka Track Software Limited</p>
+          <ul>
+            <li>Managed teams, work protocols, deliverables and work ethics across the company.</li>
+            <li>Delivered <b>DukaTrack ERP</b> (dukatrack.com), built with full consideration of system security protocols.</li>
+            <li>Led development, testing and maintenance of <b>Kodiloop</b> (kodiloop.com), a rental-collection manager, upholding client data protection and regular security audits.</li>
+            <li>Steered early development of <b>Duka Stores</b>, a Shopify-style store builder designed for security, data consistency and data protection.</li>
+            <li>Enforced <b>security headers</b> across almost every website the company shipped, including Egal Nexus (egalnexus.com).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-foot"><span>Ahmed Abdirizak Yussuf — Curriculum Vitae</span><span>01 / 02</span></div>
+  </main>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <aside class="side">
+    <div class="side-body" style="padding-top: 13mm">
+      <p class="quote">Security built in,<br /><em>not bolted on.</em></p>
+
+      <div>
+        <h3>Currently</h3>
+        <ul class="side-list">
+          <li>
+            <b>Building PropNexa</b>
+            <span>Property-management platform · launching at propnexa.app</span>
+            <div class="progress"><i style="width: 60%"></i></div>
+            <span>60% complete</span>
+          </li>
+          <li>
+            <b>TryHackMe Cyber Security Certification</b>
+            <span>Virtual, one-month programme · started 2 Oct 2026</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Certifications</h3>
+        <ul class="side-list">
+          <li>
+            <b>Artificial Intelligence Fundamentals</b>
+            <span>IBM SkillsBuild · issued 30 Jul 2025</span><br />
+            <a href="https://www.credly.com/badges/1a35a0bc-2b25-4096-ad8a-068d04f5d129">Verify on Credly ↗</a>
+          </li>
+          <li>
+            <b>Cyber Security Certification</b>
+            <span>TryHackMe · in progress</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Security Focus</h3>
+        <ul class="side-list">
+          <li><b>Applications</b><span>Security headers, audits, data-breach protection</span></li>
+          <li><b>Networks</b><span>Network security fundamentals, Cisco Packet Tracer</span></li>
+          <li><b>Forensics</b><span>Autopsy, security tooling</span></li>
+          <li><b>Infrastructure</b><span>Deployment, DNS management, email protection</span></li>
+        </ul>
+      </div>
+
+      <p class="side-foot">ahmedzaksabdirizak4378@gmail.com</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section style="margin-top: 0">
+      <h2 class="sec-title"><small>03</small>Key Projects</h2>
+      <div class="projects">
+        <div class="proj">
+          <h4>DukaTrack ERP <span>Complete</span></h4>
+          <p>All-in-one business platform for sales, inventory, accounting, people and payments, delivered with security protocols built in from the start.</p>
+          <a href="https://dukatrack.com/">dukatrack.com ↗</a>
+        </div>
+        <div class="proj">
+          <h4>Kodiloop <span>Complete</span></h4>
+          <p>Rental-collection manager. Led development, testing and maintenance with continuous protection of client data and recurring security audits.</p>
+          <a href="https://kodiloop.com/">kodiloop.com ↗</a>
+        </div>
+        <div class="proj">
+          <h4>Egal Nexus <span>Security headers</span></h4>
+          <p>One of the company websites where I enforced security headers as part of a company-wide hardening standard.</p>
+          <a href="https://egalnexus.com/">egalnexus.com ↗</a>
+        </div>
+        <div class="proj">
+          <h4>Duka Stores <span>Early build</span></h4>
+          <p>A Shopify-style platform that lets owners customise their own stores, designed around strong security, data consistency and data protection.</p>
+        </div>
+        <div class="proj wide">
+          <h4>PropNexa <span>60% · In development</span></h4>
+          <p>Property-management platform for apartments, malls, office suites and land: integrity in rental management, automated rent payments, secure rent, deposit and goodwill-fee transactions, and AI-driven reporting.</p>
+          <a href="https://propnexa.app/">propnexa.app ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title"><small>04</small>Education</h2>
+      <div class="edu">
+        <div class="edu-item">
+          <div>
+            <h4>BSc. Applied Computer Technology</h4>
+            <p class="org">United States International University – Africa</p>
+            <span class="badge">First Class Honours</span>
+            <p class="verify">Verify at <a href="https://cediploma.usiu.ac.ke/validation/">cediploma.usiu.ac.ke/validation</a> · CeDiD 26TS-W1JZ-AJFW</p>
+          </div>
+          <p class="when">2023 — 2026</p>
+        </div>
+        <div class="edu-item">
+          <div>
+            <h4>Kenya Certificate of Secondary Education (KCSE)</h4>
+            <p class="org">Pioneer Group of Schools, Murang'a · Mean Grade B</p>
+          </div>
+          <p class="when">2018 — 2022</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title"><small>05</small>Online</h2>
+      <p class="profile">
+        Find me online:<br />
+        <a style="color: var(--flame); text-decoration: none" href="https://www.linkedin.com/in/ahmed-abdirizak-993159391">linkedin.com/in/ahmed-abdirizak-993159391</a>
+        &nbsp;·&nbsp;
+        <a style="color: var(--flame); text-decoration: none" href="https://github.com/ahmedzaks">github.com/ahmedzaks</a>
+      </p>
+    </section>
+
+    <div class="main-foot"><span>Ahmed Abdirizak Yussuf — Curriculum Vitae</span><span>02 / 02</span></div>
+  </main>
+</div>
+
+</body>
+</html>
